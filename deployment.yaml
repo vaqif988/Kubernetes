@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ks8-web-hello
+spec:
+  replicas: 5
+  selector:
+    matchLabels:
+      app: ks8-web-hello
+  template:
+    metadata:
+      labels:
+        app: ks8-web-hello
+    spec:
+      containers:
+      - name: ks8-web-hello
+        image: vaqif/k8s-web-hello-ru
+        resources:
+          limits:
+            memory: "128Mi"
+            cpu: "250m"
+        ports:
+        - containerPort: 3000
